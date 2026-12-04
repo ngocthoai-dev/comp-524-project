@@ -53,6 +53,14 @@ class HDF5Dataset(Dataset):
         return img, label
 
 
+def get_data_from_h5(h5_file):
+    with h5py.File(os.path.join(DATA_PATH, h5_file), "r") as hf:
+        images = hf["images"][:]
+        labels = hf["labels"][:]
+        classes = hf.attrs["classes"]
+    return images, labels, classes
+
+
 def extract_h5_to_original_format(h5_file_path, split_name, output_dir):
     """ Extracts images and labels from an HDF5 file and saves them in the original CIFAR-10 format """
     os.makedirs(output_dir, exist_ok=True)

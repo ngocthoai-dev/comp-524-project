@@ -8,7 +8,7 @@ from torch.utils.data import DataLoader, Subset
 from config import BASE_MODEL, BATCH_REJECTION_THRESHOLD_ANOMALY, DATASET_TYPE, MODEL_PATH
 from train import DEVICE, CNNModel
 from data_model.hdf5_dataset import HDF5Dataset
-from guard.ai_ids import images_to_tensor
+from guard.ai_ids import cal_detection_rate, images_to_tensor
 
 
 class KNNDetector:
@@ -85,6 +85,7 @@ class KNNDetector:
         votes = F.one_hot(neighbor_labels, num_classes=10).sum(dim=1)
         dom_counts, mode_labels = torch.max(votes, dim=1)
 
+        # Compute agreement metrics for each query image
         claimed_agree = (neighbor_labels ==
                          claimed_tensor.unsqueeze(1)).float().mean(dim=1)
         dom_agree = dom_counts.float() / self.k
@@ -101,12 +102,14 @@ class KNNDetector:
 
         batch_accepted = poison_rate <= BATCH_REJECTION_THRESHOLD_ANOMALY
 
-        return {
+        report = {
             "batch_accepted": batch_accepted,
             "total_received": total_count,
             "clean_count": clean_count,
             "poison_rate": round(poison_rate * 100, 2),
         }
+        report.update(cal_detection_rate(poison_mask, claimed_tensor))
+        return report
 
 
 def detect(images, labels, model_file=BASE_MODEL):
