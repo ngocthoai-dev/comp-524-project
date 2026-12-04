@@ -1,0 +1,30 @@
+# Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+**/venv/
+**/.venv/
+**/env/
+**/ENV/
+**/senv/
+**/cenv/
+**/*env/
+
+# IDEs & OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+### Data & Model Artifacts (Server & Client)
+
+# Ignore raw CIFAR-10 download folders anywhere in the project
+**/raw_data/
+
+# Ignore generated HDF5 datasets, image storage, and registries in both server/ and client/
+**/dataset/*
+
+# Ignore saved PyTorch model weights and version history anywhere
+**/model/*

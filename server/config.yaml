@@ -1,0 +1,7 @@
+AI:
+  batch_min: 1000
+  dataset_registry_path: ./dataset/registry.json
+  model_registry_path: ./model/registry.json
+network:
+  host: localhost
+  port: 8888
